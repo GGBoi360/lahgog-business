@@ -23,7 +23,7 @@
 .biz-bar .sb-cta { text-decoration: none; font-weight: 800; font-size: 15px; padding: 9px 18px; border-radius: 999px; background: var(--saffron); color: #2a1a00; }
 .biz-bar .sb-cta:focus-visible { outline: 3px solid #fff8f2; outline-offset: 2px; }
 @media (max-width: 760px) { .biz-bar > .sb-links { display: none; } }
-.plain-top.sitebar .biz-tag { background: var(--lavender); color: var(--violet); }
+.plain-top.sitebar .biz-tag { background: var(--lavender); color: #6a3fc4; }
 /* Two lines on a computer ("הלקוחות הבאים שלכם / כבר מתכננים."); a phone may wrap inside them. */
 .biz-hero h1 { max-width: none; }
 /* The text column takes what's left beside the 280 px phone, and the two lines are sized to fit it (a fixed
@@ -88,11 +88,14 @@
 .biz-form label { font-weight: 500; font-size: 15px; }
 .biz-form .notice { margin: 4px 0 0; font-size: 14px; color: #5f5550; line-height: 1.5; }
 .biz-form .notice a, .biz-form .small-note a { color: #c4381f; }
+/* The form card stays light in dark mode, so its note keeps the light-mode grey. */
+.biz-form .small-note { color: #5f5550; }
 .biz-form h2 { margin: 0; font-size: 26px; }
 
 /* text pages (verification, privacy) */
 .plain-top { color: var(--ink); }
-.plain-top .biz-tag { background: var(--lavender); color: var(--violet); }
+.plain-top .biz-tag { background: var(--lavender); color: #6a3fc4; }
+@media (prefers-color-scheme: dark) { .plain-top .biz-tag, .plain-top.sitebar .biz-tag { color: #b79bff; } }
 .doc-biz { max-width: 760px; padding-block: 24px 60px; }
 .doc-biz h1 { font-size: clamp(36px, 5vw, 52px); line-height: 1.05; margin: 10px 0 4px; }
 .doc-biz h2 { font-size: 22px; margin: 32px 0 8px; }
