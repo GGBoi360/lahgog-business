@@ -1,5 +1,7 @@
 # lahgog.com: "לחגוג לעסקים" (R87, stage A)
 
+**Since 2026-12-30 this folder is built from `../site-src/` (content in `content/biz/`): edit there, not here.**
+
 A static site for businesses, kept apart from the app's site (`../site/`, lahgog.app). Built 2026-11-16 by the
 website session. Decisions and their sources: `docs/website/DECISIONS.md` ("Business list and labelling (R87)");
 research: `docs/website/research/vendor-site.md` (§5.3 is the plan this follows).

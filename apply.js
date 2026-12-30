@@ -1,3 +1,4 @@
+/* eslint-disable */ // Written by tools/pages.mjs from content/biz/apply.js: change it there.
 // The application form: checks the required fields, then sends them to our server (submit_business_application,
 // migration 95; the contact role since 98: a closed table the owner reads; at most one notification an hour, a count). If the server can't be
 // reached, the same answers can go by email to business@lahgog.app instead (the visitor sends it; nothing else

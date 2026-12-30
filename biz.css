@@ -1,114 +1,71 @@
-/* lahgog.com ("לחגוג לעסקים"): on top of lahgog.app's landing.css (copied from site/, keep in step). */
-.biz-tag { font-weight: 500; font-size: 15px; padding: 2px 10px; border-radius: 999px; background: rgba(255, 248, 242, 0.14); }
-.biz-hero { padding-bottom: 8px; }
-.biz-hero .lead a { color: #f5b21b; }
-.go-link { display: inline-block; text-decoration: none; font-weight: 800; font-size: 19px; padding: 14px 26px; border-radius: 18px; background: var(--saffron); color: #2a1a00; }
-.go-link:focus-visible { outline: 3px solid #fff8f2; outline-offset: 3px; }
-.cats { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; max-width: 460px; width: 100%; justify-self: center; }
-.cats li { background: #fff8f2; color: #1f1a17; border-radius: 24px; padding: 20px 22px; display: grid; gap: 4px; box-shadow: 0 30px 60px -34px rgba(0, 0, 0, 0.75); }
-.cats b { font-size: 21px; font-weight: 800; }
-.cats span { color: #5f5550; }
-.two-cols { display: grid; gap: 40px; }
-@media (min-width: 900px) { .two-cols { grid-template-columns: 1fr 1fr; } }
-.points.later li { opacity: 0.85; }
-.small-note { font-size: 14px; color: var(--muted); margin: 14px 0 0; }
-.band.soft { background: var(--lavender); }
-.band.soft h2 { color: var(--violet); }
-.facts article { background: var(--surface); border-radius: 22px; padding: 20px; }
-.facts h3 { margin: 0 0 6px; font-size: 19px; font-weight: 800; }
-.facts p { margin: 0; color: var(--muted); }
-.closing .go-link { margin-top: 4px; }
+/* lahgog.com, on top of page.css and sub.css: the same family, calmer. Quiet grounds, one yellow part, no ribbon. */
+.tag { padding: 3px 12px; border-radius: 14px; background: var(--g1); color: var(--i1); font: 500 15px/1.4 'Rubik', system-ui, sans-serif; }
+.join { padding: 9px 18px !important; border-radius: 22px; background: var(--accent); color: var(--on-accent); }
+.biz .part > .wrap:not(.row) { position: relative; z-index: 2; padding-block: calc(var(--edge) + clamp(48px, 5vw, 70px)) clamp(64px, 6vw, 88px); }
+.biz .part.more > .wrap { padding-bottom: 130px; }
+.g4 { --over: var(--g2); }
+.biz .why { --over: var(--g4); }
+.biz .how-part { --over: var(--g1); }
+.biz .offer { --over: var(--g4); }
+.biz h2 + .intro, .biz h3 + .intro { max-width: 40em; margin-top: 14px; }
 
-/* Home, round 2 (2026-11-17): the bar, the hero with the real planner screenshot, who it's for, why, terms. */
-.biz-bar .sb-cta { text-decoration: none; font-weight: 800; font-size: 15px; padding: 9px 18px; border-radius: 999px; background: var(--saffron); color: #2a1a00; }
-.biz-bar .sb-cta:focus-visible { outline: 3px solid #fff8f2; outline-offset: 2px; }
-@media (max-width: 760px) { .biz-bar > .sb-links { display: none; } }
-.plain-top.sitebar .biz-tag { background: var(--lavender); color: #6a3fc4; }
-/* Two lines on a computer ("הלקוחות הבאים שלכם / כבר מתכננים."); a phone may wrap inside them. */
-.biz-hero h1 { max-width: none; }
-/* The text column takes what's left beside the 280 px phone, and the two lines are sized to fit it (a fixed
-   nowrap line used to push the phone off the page). */
-@media (min-width: 900px) {
-  .biz-hero { grid-template-columns: minmax(0, 1fr) 300px; }
-  .biz-hero h1 { font-size: clamp(40px, 4.6vw, 64px); }
-  .biz-hero h1 .nowrap { display: block; white-space: nowrap; }
-}
-.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-.ghost-link { color: #fff8f2; font-weight: 500; text-underline-offset: 4px; }
-.hero-terms { margin: 16px 0 0; font-size: 15px; color: rgba(255, 248, 242, 0.72); }
-.biz-shot { margin: 0; position: relative; width: 280px; justify-self: center; }
-.biz-shot .shot { transform: rotate(-2deg); }
-/* The to-do "להזמין הפעלה או בעל מקצוע לילדים" in the screenshot: its row is at ~43% of the 600×1147 image, which
-   is 264 px wide here (280 minus the 8 px frame), placed by measuring the render (re-measure if the image changes). */
-.biz-shot .spot { position: absolute; inset-inline: -6px; top: 204px; height: 38px; border: 3px solid var(--saffron); border-radius: 12px; transform: rotate(-2deg); box-shadow: 0 0 12px rgba(245, 178, 27, 0.35); pointer-events: none; }
-.biz-shot figcaption { margin-top: 18px; font-size: 15px; color: rgba(255, 248, 242, 0.78); text-align: center; }
-.biz-shot figcaption b { display: block; color: #fff8f2; font-weight: 800; font-size: 16px; margin-bottom: 2px; }
-.biz-shot figcaption span { display: block; margin-top: 6px; font-size: 13px; opacity: 0.75; }
-.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
-.chips li { padding: 10px 18px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); font-weight: 500; }
-.chips li.first { border-color: var(--coral); }
-.chips li.first::before, .chips-key .dot { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--coral); margin-inline-end: 8px; vertical-align: middle; }
-.chips-key { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
-/* The strengths: a light list, one line each (owner: the cards were heavy, nobody reads them). */
-.strengths { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; max-width: 44em; font-size: 18px; }
-.strengths li { position: relative; padding-inline-start: 34px; }
-.strengths li::before { content: "✓"; position: absolute; inset-inline-start: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--violet); color: #fff; font-size: 14px; font-weight: 800; display: grid; place-items: center; margin-top: 3px; }
-.strengths b { font-weight: 800; }
-.strengths li.today::before { background: var(--teal); }
-.strengths li.today b { color: var(--teal-ink); }
-/* Where a business will appear: the list beside a real screenshot. */
-.where { display: grid; gap: 36px; align-items: center; }
-@media (min-width: 900px) { .where { grid-template-columns: 1fr 300px; } }
-.where-shot { margin: 0; width: 260px; justify-self: center; }
-.where-shot .shot { transform: rotate(2deg); }
-.where-shot figcaption { margin-top: 16px; font-size: 14px; color: var(--muted); text-align: center; }
-.value-grid { display: grid; gap: 14px; }
-@media (min-width: 760px) { .value-grid { grid-template-columns: 1fr 1fr; } }
-.value-grid article { background: var(--surface); border-radius: 22px; padding: 22px; }
-.value-grid h3 { margin: 0 0 6px; font-size: 20px; font-weight: 800; }
-.value-grid p { margin: 0; color: var(--muted); }
-.value-grid article.today { border: 2px solid var(--teal); }
-.value-grid article.today h3 { color: var(--teal-ink); }
-.later-box { background: var(--surface); border: 1px solid var(--line); border-radius: 26px; padding: 24px; align-self: start; }
-.later-box h3 { margin: 0 0 16px; font-size: 20px; font-weight: 800; }
-.later-box .points { margin-bottom: 8px; }
-.later-box .points li { border-inline-start-color: var(--line); }
-.how a { color: var(--coral-ink); }
-.terms-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; max-width: 46em; }
-.terms-list li { background: var(--surface); border-radius: 18px; padding: 16px 20px; }
-.terms-list b { font-weight: 800; }
+.biz-hero h1 { font-size: clamp(34px, 4.1vw, 52px); line-height: 1.1; }
+.biz-hero .row { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); min-height: 0; padding-block: calc(var(--edge) + 50px) 70px; }
+@media (min-width: 861px) { .biz-hero .nowrap { display: block; white-space: nowrap; } }
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 28px; }
+.cta-row .go-btn, .foot .go-btn { width: auto; display: inline-grid; margin: 0; padding-inline: 32px; }
+.ghost-link { padding-block: 12px; font-weight: 500; }
+.words > .hero-terms { font-size: 16px; }
+.biz-shot { position: relative; width: 300px; margin: 0; justify-self: center; }
+.shot { padding: 8px; border-radius: 42px; background: #1d0d14; box-shadow: 0 34px 50px -30px rgb(50 5 20 / 0.7); transform: rotate(-2deg); }
+.shot img { display: block; width: 100%; height: auto; border-radius: 34px; }
+/* The to-do "להזמין הפעלה או בעל מקצוע לילדים": its row is 43% down the 600 x 1147 picture. */
+.spot { position: absolute; inset-inline: 14px; top: 228px; height: 22px; border-radius: 8px; background: rgb(255 199 61 / 0.62); mix-blend-mode: multiply; transform: rotate(-2deg); pointer-events: none; }
+.biz-shot figcaption { margin-top: 20px; font-size: 15px; line-height: 1.4; text-align: center; }
 
-/* the application form */
-.biz-form-wrap { padding-top: 24px; display: grid; gap: 10px; }
-.biz-form-wrap h1 { font-size: clamp(36px, 5vw, 56px); line-height: 1.05; margin: 0; }
-.biz-form-wrap .lead { color: rgba(255, 248, 242, 0.82); margin: 0 0 18px; }
-.biz-form { max-width: 620px; justify-self: start; }
-.biz-form fieldset { border: 0; margin: 0 0 8px; padding: 0; display: grid; gap: 8px; }
-.biz-form legend { font-size: 20px; font-weight: 800; color: #663886; margin-bottom: 4px; }
-.biz-form label { font-weight: 500; font-size: 15px; }
-.biz-form .notice { margin: 4px 0 0; font-size: 14px; color: #5f5550; line-height: 1.5; }
-.biz-form .notice a, .biz-form .small-note a { color: #c4381f; }
-/* The form card stays light in dark mode, so its note keeps the light-mode grey. */
-.biz-form .small-note { color: #5f5550; }
-.biz-form h2 { margin: 0; font-size: 26px; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.chips a { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 20px; border-radius: 24px; background: var(--card); color: var(--card-ink); font-weight: 500; text-decoration: none; box-shadow: var(--press); transition: border-radius 0.25s; }
+.chips a:hover { border-radius: 24px 24px 24px 7px; background: var(--g2); }
+.first a::before, .dot { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.chips-key { margin-top: 16px; font-size: 15px; }
+.chips-key .dot { margin-inline-end: 6px; }
 
-/* text pages (verification, privacy) */
-.plain-top { color: var(--ink); }
-.plain-top .biz-tag { background: var(--lavender); color: #6a3fc4; }
-@media (prefers-color-scheme: dark) { .plain-top .biz-tag, .plain-top.sitebar .biz-tag { color: #b79bff; } }
-.doc-biz { max-width: 760px; padding-block: 24px 60px; }
-.doc-biz h1 { font-size: clamp(36px, 5vw, 52px); line-height: 1.05; margin: 10px 0 4px; }
-.doc-biz h2 { font-size: 22px; margin: 32px 0 8px; }
-.doc-biz p, .doc-biz li { color: var(--ink); }
-.doc-biz a { color: var(--coral-ink); }
-.doc-biz .note { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
-.mark-box { background: var(--lavender); border-radius: 20px; padding: 16px 20px; display: grid; gap: 8px; }
-.mark-box p { margin: 0; }
-.biz-form .go-btn, .biz-form .ghost-btn { text-decoration: none; text-align: center; }
-.biz-form .go-btn:disabled { opacity: 0.6; cursor: progress; }
+.two { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 40px clamp(36px, 6vw, 84px); align-items: start; }
+.spots { padding: 30px 30px 32px; border-radius: 34px; background: var(--card); color: var(--card-ink); box-shadow: var(--raise); }
+.spots h3 { font-size: 24px; }
+/* A light list, a drawn check before each line (owner: heavy cards aren't read). */
+.strengths { display: grid; gap: 16px; max-width: 44em; margin-top: 24px; }
+.strengths li { position: relative; padding-inline-start: 40px; }
+.strengths li::before { content: ''; position: absolute; inset-inline-start: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M7.500 13.500 11.500 17.500 18.500 9.500' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100%; }
+
+.small-note { margin-top: 20px; font-size: 15px; }
+.answers .points { display: grid; gap: 12px; }
+.answers .points strong { font-weight: 500; }
+.answers .points span { display: block; }
+.answers .small-note { margin-block: 14px 20px; }
+
+/* ---- the form ---- */
+.biz .tool .show { max-width: 560px; }
+.biz-form fieldset { display: grid; gap: 8px; }
+.biz-form fieldset + fieldset { margin-top: 20px; padding-top: 24px; border-top: 3px dotted color-mix(in srgb, var(--card-ink) 26%, transparent); }
+.biz-form legend { float: inline-start; width: 100%; margin-bottom: 4px; font: 600 22px/1.3 var(--display); }
+.biz-form legend + label { margin-top: 0; }
+.biz-form .notice, .biz-form .small-note { margin-top: 12px; font-size: 14px; line-height: 1.5; color: var(--card-soft); }
+.biz-form .check { align-items: flex-start; padding-top: 10px; }
+.biz-form h2 { margin-top: 10px; font-size: 28px; }
+.biz-form h2 + p { margin-top: 8px; }
 .biz-form:focus { outline: none; }
-/* The field only scripts fill (apply.js): off screen, out of the tab order and the accessibility tree. */
 .hp { position: absolute; inset-inline-start: -10000px; width: 1px; height: 1px; overflow: hidden; }
-.fallback { margin-top: 6px; }
-.fallback summary { cursor: pointer; color: #c4381f; font-weight: 500; }
-.fallback[open] { display: grid; gap: 8px; }
+.fallback { margin-top: 18px; }
+.fallback summary { min-height: 44px; font-weight: 500; cursor: pointer; }
+.fallback .text-in { margin-top: 10px; }
+.mark-box { margin-top: 22px; padding: 20px 24px; border-radius: 26px 26px 26px 8px; background: var(--g2); color: var(--i2); }
+.mark-box p:first-child { margin-top: 0; }
+
+@media (max-width: 1080px) and (min-width: 861px) { .bar > .wrap { gap: 16px; } .wide { gap: 15px; } }
+@media (max-width: 860px) {
+  .biz-hero .row, .two { grid-template-columns: minmax(0, 1fr); }
+  .biz-hero .row { padding-block: calc(var(--edge) + 20px) 56px; }
+  .spots { padding: 26px 22px; }
+}
+@media (max-width: 380px) { .tag { display: none; } }
